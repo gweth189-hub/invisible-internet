@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Explore how data travels across the internet through an interactive 3D network simulation."
+    />
+    <meta name="theme-color" content="#f3efe6" />
+
+    <title>The Invisible Internet | 3D Network Simulation</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f3efe6'/%3E%3Cpath d='M16 16L32 32L48 16M32 32L16 48M32 32L48 48' fill='none' stroke='%231f2a27' stroke-width='4' stroke-linecap='round'/%3E%3Cg stroke='%231f2a27' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d4542d'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%2314746f'/%3E%3Ccircle cx='16' cy='48' r='6' fill='%23b87a00'/%3E%3Ccircle cx='48' cy='48' r='6' fill='%23d4542d'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2314746f'/%3E%3C/g%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="app">
+      <header>
+        <h1>The Invisible Internet</h1>
+        <p>Understanding data travel behind the scenes.</p>
+      </header>
+
+      <main>
+        <section id="simulation" aria-labelledby="simulation-title">
+          <div class="simulation-heading">
+            <p class="eyebrow">NETWORK TOPOLOGY 1.0</p>
+            <h2 id="simulation-title">Explore the Network</h2>
+            <p>
+              Discover how devices connect and communicate across the internet.
+            </p>
+          </div>
+
+          <div
+            id="scene-container"
+            role="region"
+            aria-label="Interactive 3D network visualization"
+            aria-describedby="scene-instructions"
+          ></div>
+
+          <p id="scene-instructions" class="scene-instructions">
+            Drag to rotate · Scroll to zoom · Select a network node to explore
+            it.
+          </p>
+
+          <div class="simulation-controls">
+            <button type="button" id="start-button">Start Simulation</button>
+
+            <button type="button" id="pause-button">Pause Simulation</button>
+
+            <button type="button" id="reset-button">Reset Simulation</button>
+          </div>
+
+          <div class="simulation-info">
+            <h2 id="stage-title">Ready to trace</h2>
+            <p id="stage-description" aria-live="polite">
+              Run the round-trip to watch DNS lookup, outbound routing, and the
+              return response.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
