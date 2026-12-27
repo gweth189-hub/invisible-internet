@@ -1,0 +1,275 @@
+
+:root {
+  --background: #f3efe6;
+  --surface: #fbf8f1;
+  --grid-minor: rgba(31, 42, 39, 0.055);
+  --grid-major: rgba(31, 42, 39, 0.12);
+  --border: #c9c0ae;
+  --strong-border: #1f2a27;
+  --text: #18211f;
+  --muted: #525f5b;
+  --accent: #d4542d;
+  --accent-dark: #a93f1f;
+  --signal-dns: #b87a00;
+  --signal-fiber: #14746f;
+  --active-signal: var(--accent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35),
+    rgba(216, 207, 190, 0.22)
+  );
+  color: var(--text);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 30px 52px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 12px 0 18px;
+  border-top: 2px solid var(--strong-border);
+  border-bottom: 1px solid var(--strong-border);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+header p,
+.simulation-heading > p:last-child {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+main {
+  padding-top: 28px;
+}
+
+#simulation {
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-dark);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--active-signal);
+}
+
+.simulation-heading h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+#scene-container {
+  position: relative;
+  height: clamp(380px, 62vh, 620px);
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to bottom, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to left, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to bottom, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to right, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to top, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to left, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to top, var(--strong-border) 14px, transparent 14px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-position:
+    12px 12px,
+    12px 12px,
+    calc(100% - 12px) 12px,
+    calc(100% - 12px) 12px,
+    12px calc(100% - 12px),
+    12px calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 12px),
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px,
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat,
+    repeat, repeat, repeat, repeat;
+  border: 1.5px solid var(--strong-border);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 12px 28px -18px rgba(24, 33, 31, 0.35);
+}
+
+#scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.node-label {
+  padding: 4px 7px;
+  background: var(--surface);
+  border: 1px solid var(--strong-border);
+  color: var(--text);
+  font: 500 10px "IBM Plex Mono", ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.scene-instructions {
+  margin: 0;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+}
+
+.simulation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 18px;
+  border: 1.5px solid var(--strong-border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 var(--strong-border);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    transform 80ms ease,
+    box-shadow 80ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #ede6d6;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#start-button {
+  background: var(--accent);
+  border-color: var(--strong-border);
+  color: #fffaf5;
+}
+
+#start-button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--signal-fiber);
+  outline-offset: 3px;
+}
+
+.simulation-info {
+  max-width: 68ch;
+  padding: 12px 18px;
+  background: rgba(251, 248, 241, 0.78);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--active-signal);
+}
+
+.simulation-info h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.simulation-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 650px) {
+  #app {
+    padding: 18px;
+  }
+
+  #scene-container {
+    height: 400px;
+  }
+
+  .simulation-controls button {
+    flex: 1;
+  }
+}
